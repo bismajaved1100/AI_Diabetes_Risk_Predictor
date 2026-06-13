@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Health Diagnosis Predictor</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        header {
+            text-align: center;
+            border-bottom: 2px solid #eef2f3;
+            margin-bottom: 30px;
+            padding-bottom: 10px;
+        }
+        h1 { color: #2c3e50; margin-bottom: 5px; }
+        .subtitle { color: #7f8c8d; font-size: 0.9em; }
+        
+        form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.85em;
+            color: #34495e;
+        }
+        input[type="number"], select {
+            padding: 10px;
+            border: 1px solid #dcdde1;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+        .full-width {
+            grid-column: span 2;
+        }
+        .btn-submit {
+            grid-column: span 2;
+            background-color: #27ae60;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        .btn-submit:hover {
+            background-color: #219150;
+        }
+        .result-section {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            background-color: #f8f9fa;
+        }
+        .high-risk { color: #c0392b; font-weight: bold; font-size: 1.4em; }
+        .low-risk { color: #27ae60; font-weight: bold; font-size: 1.4em; }
+        .probability { font-size: 1.1em; color: #7f8c8d; margin-top: 5px; }
+        
+        .info-box {
+            background-color: #e8f4fd;
+            border-left: 5px solid #3498db;
+            padding: 10px 15px;
+            font-size: 0.85em;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Medical Diagnosis Predictor</h1>
+            <p class="subtitle">AI-Powered Diabetes Risk Assessment</p>
+        </header>
+
+        <form action="/predict" method="POST">
+            <!-- Numerical Inputs -->
+             <div class="form-group">
+                <label for="patient_name">Full Name</label>
+                <input type="text" name="patient_name" id="patient_name" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+                <label for="cnic">CNIC / ID Number</label>
+                <input type="text" name="cnic" id="cnic" placeholder="12345-6789012-3" required>
+            </div>
+            <div class="form-group">
+                <label for="BMI">BMI (Body Mass Index)</label>
+                <input type="number" step="0.1" name="BMI" id="BMI" placeholder="e.g. 28.5" required>
+            </div>
+            <div class="form-group">
+                <label for="Age">Patient Age (Years)</label>
+                <input type="number" name="Age" id="Age" placeholder="e.g. 25" min="18" max="120" required>
+            </div>
+            
+            <!-- Health Habits (Binary) -->
+            <div class="form-group">
+                <label for="HighBP">High Blood Pressure?</label>
+                <select name="HighBP" id="HighBP">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="HighChol">High Cholesterol?</label>
+                <select name="HighChol" id="HighChol">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+
+            <!-- More Features -->
+            <div class="form-group">
+                <label for="Smoker">Smoker?</label>
+                <select name="Smoker" id="Smoker">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="Stroke">History of Stroke?</label>
+                <select name="Stroke" id="Stroke">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="HeartDiseaseorAttack">Heart Disease/Attack?</label>
+                <select name="HeartDiseaseorAttack" id="HeartDiseaseorAttack">
+                    <option value="0">No</option>
+                    <option value="1">Yes</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="PhysActivity">Physical Activity?</label>
+                <select name="PhysActivity" id="PhysActivity">
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="GenHlth">General Health (1-5)</label>
+                <select name="GenHlth" id="GenHlth">
+                    <option value="1">1: Excellent</option>
+                    <option value="2">2: Very Good</option>
+                    <option value="3">3: Good</option>
+                    <option value="4">4: Fair</option>
+                    <option value="5">5: Poor</option>
+                </select>
+            </div>
+
+            <!-- Hidden/Defaulted Fields to simplify the form for UI -->
+            <!-- In a real app, you'd add all 21, but we'll include them as hidden to match model expectation -->
+            <input type="hidden" name="CholCheck" value="1">
+            <input type="hidden" name="Fruits" value="1">
+            <input type="hidden" name="Veggies" value="1">
+            <input type="hidden" name="HvyAlcoholConsump" value="0">
+            <input type="hidden" name="AnyHealthcare" value="1">
+            <input type="hidden" name="NoDocbcCost" value="0">
+            <input type="hidden" name="MentHlth" value="0">
+            <input type="hidden" name="PhysHlth" value="0">
+            <input type="hidden" name="DiffWalk" value="0">
+            <input type="hidden" name="Sex" value="1">
+            <input type="hidden" name="Education" value="5">
+            <input type="hidden" name="Income" value="5">
+
+            <button type="submit" class="btn-submit">Analyze Risk Factor</button>
+        </form>
+
+        <div class="result-section">
+            <div class="prediction_text">
+                <!-- Flask will inject text here -->
+                <h3>{{ prediction_text }}</h3>
+                <p class="probability">{{ risk_score }}</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
